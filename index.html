@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smart Parking System</title>
+<style>
+  :root {
+    --green: #d1fae5;
+    --gray: #e5e7eb;
+    --blue: #2563eb;
+    --bg: #f9fafb;
+    --text-dark: #111827;
+  }
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  header {
+    width: 100%;
+    padding: 20px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  header p {
+    margin: 4px 0 0 32px;
+    font-size: 0.9rem;
+    color: #6b7280;
+  }
+
+  main {
+    max-width: 900px;
+    width: 100%;
+    padding: 20px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+
+  .card {
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .card h2 {
+    margin: 5px 0;
+    font-size: 1.8rem;
+  }
+
+  .card span {
+    font-size: 0.9rem;
+    color: #6b7280;
+  }
+
+  .card.available {
+    background-color: var(--green);
+  }
+
+  .card.occupied {
+    background-color: var(--gray);
+  }
+
+  #slots {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  .slot {
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    font-weight: 600;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+  }
+
+  .slot.free {
+    background-color: var(--green);
+    border-color: #10b981;
+  }
+
+  .slot.occupied {
+    background-color: var(--gray);
+    border-color: #374151;
+    color: #111;
+    position: relative;
+  }
+
+  .slot.occupied::before {
+    content: "";
+    font-size: 1.6rem;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  footer {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #6b7280;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🅿️ Smart Parking System</h1>
+  <p>Real-time parking availability monitoring</p>
+</header>
+
+<main>
+  <div class="stats">
+    <div class="card" id="totalSlots">
+      <span>Total Slots</span>
+      <h2>0</h2>
+    </div>
+    <div class="card available" id="availableSlots">
+      <span>Available</span>
+      <h2>0</h2>
+    </div>
+    <div class="card occupied" id="occupiedSlots">
+      <span>Occupied</span>
+      <h2>0</h2>
+    </div>
+    <div class="card" id="occupancyRate">
+      <span>Occupancy Rate</span>
+      <h2 style="color: var(--blue);">0%</h2>
+    </div>
+  </div>
+
+  <div id="slots"></div>
+</main>
+
+<footer>
+  Auto-refreshing every 3 seconds
+</footer>
+
+<script src="./script.js" type="module"></script>
+<script src="./firebase.js" type="module"></script>
+</body>
+</html>
+
